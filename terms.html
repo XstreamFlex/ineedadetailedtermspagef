@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service // XSITES Genesis Engine</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- JSZip for Client-side Multi-Page Bundle Packaging -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link rel="canonical" href="https://xstreamflex.com/terms.html" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            glow: '#00ff66',
+                            xbox: '#107c10',
+                            ps: '#003087',
+                            darkBg: '#070a10',
+                            panel: '#0d1321'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glow-effect:focus {
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.15);
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .progress-smooth {
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* ALWAYS-DARK code textareas — wins over Tailwind dark: variants */
+        .dark-textarea {
+            background-color: #020617 !important;
+            color: #34d399 !important;
+            caret-color: #34d399 !important;
+            border: 1px solid rgba(52,211,153,0.35) !important;
+        }
+        .dark-textarea::placeholder { color: #4b5563 !important; }
+        .dark-textarea:focus { outline: none !important; border-color: rgba(52,211,153,0.7) !important; box-shadow: 0 0 0 2px rgba(52,211,153,0.12) !important; }
+        
+        /* Blinking border glow for Destination Setup */
+        @keyframes blink-glow {
+            0%, 100% { border-color: rgba(56, 189, 248, 0.9); box-shadow: 0 0 16px rgba(56, 189, 248, 0.35); }
+            50% { border-color: rgba(16, 185, 129, 0.4); box-shadow: 0 0 6px rgba(16, 185, 129, 0.15); }
+        }
+        .blink-glow-border {
+            animation: blink-glow 2.5s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-brand-darkBg dark:text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-200 selection:bg-brand-glow/35 selection:text-white">
+
+    <!-- GLOBAL HEADER NAVIGATION -->
+    <nav class="border-b border-slate-200 dark:border-gray-800/60 backdrop-blur-md bg-white/70 dark:bg-brand-darkBg/70 sticky top-0 z-50 transition-colors duration-200">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="flex items-center gap-2" title="Go to home">
+                    <img src="https://drive.google.com/thumbnail?id=1Kx_7yk4oMoHRWAn9WcRYD39qjLMkvMx7&sz=w1000" alt="logo" class="h-8 md:h-10 w-auto object-contain inline-block" />
+                </a>
+                <span class="text-[10px] tracking-[0.2em] font-medium text-slate-400 dark:text-gray-500 uppercase hidden sm:inline-block">Xstream Flex</span>
+                <span class="text-sm tracking-[0.25em] font-black uppercase text-slate-800 dark:text-white bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:via-gray-200 dark:to-gray-400 bg-clip-text text-transparent">XSITES</span>
+                <span class="text-[9px] uppercase tracking-widest font-mono px-2 py-0.5 rounded border border-brand-xbox/30 text-brand-xbox dark:border-brand-glow/30 dark:text-brand-glow bg-brand-glow/5">Genesis Engine v2.5</span>
+            </div>
+            
+            <div class="flex items-center gap-4 text-xs font-mono">
+                <!-- Pristine Interactive Theme Toggle Button Frame -->
+                <button id="uiThemeToggle" type="button" class="p-2 rounded-lg hover:bg-slate-200/50 dark:hover:bg-white/5 text-slate-600 dark:text-amber-400 transition-all duration-200 flex items-center justify-center focus:outline-none" title="Toggle System Theme">
+                    <!-- Sun Icon (Hidden by default in Dark Mode, visible in Light Mode) -->
+                    <svg id="sunIcon" class="w-5 h-5 hidden text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
+                    </svg>
+                    <!-- Moon Icon (Visible by default in Dark Mode, hidden in Light Mode) -->
+                    <svg id="moonIcon" class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+                <div class="flex items-center gap-2 bg-slate-100 dark:bg-black/40 border border-slate-200 dark:border-gray-800 px-3 py-1 rounded-lg">
+                    <span class="text-slate-400 dark:text-gray-500 text-[10px] uppercase tracking-wider">Site Credits:</span>
+                    <span id="creditDisplay" class="text-slate-800 dark:text-white font-bold">150</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN BODY CONTENT -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-6 py-12">
+        
+        <!-- BREADCRUMB & HEADER -->
+        <div class="mb-10 text-center md:text-left">
+            <div class="flex justify-center md:justify-start items-center gap-2 text-xs font-mono text-slate-400 dark:text-gray-500 mb-3">
+                <a href="index.html" class="hover:text-brand-glow transition-colors">HOME</a>
+                <span>/</span>
+                <span class="text-slate-800 dark:text-white">TERMS & LICENSING</span>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-black uppercase tracking-wider text-slate-900 dark:text-white mb-4">
+                TERMS OF <span class="bg-gradient-to-r from-emerald-500 to-brand-glow bg-clip-text text-transparent">SERVICE</span>
+            </h1>
+            <p class="text-slate-600 dark:text-gray-400 max-w-3xl text-sm md:text-base font-sans leading-relaxed">
+                Welcome to the XSITES Genesis Layout Engine framework. By accessing our multi-page AI development generation tools, templates, subpages, dynamic bundles, and associated SaaS workflows, you agree to comply with the legal bindings outlined below.
+            </p>
+        </div>
+
+        <!-- MAIN LAYOUT: TWO COLUMNS (Sidebar Navigation + Details) -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            
+            <!-- LEFT COLUMN: SIDEBAR MENU -->
+            <aside class="lg:col-span-1 space-y-4">
+                <div class="sticky top-24 bg-white dark:bg-brand-panel border border-slate-200 dark:border-gray-800/80 rounded-xl p-4 space-y-2 shadow-sm">
+                    <p class="text-xs font-mono font-bold text-slate-400 dark:text-gray-500 tracking-wider uppercase mb-3 px-2">Table of Contents</p>
+                    <a href="#acceptance" class="sidebar-link block text-xs font-mono font-medium px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-900/50 border-l-2 border-brand-glow text-brand-glow">
+                        1. Acceptance of Terms
+                    </a>
+                    <a href="#ai-generation" class="sidebar-link block text-xs font-mono font-medium px-3 py-2 rounded-lg text-slate-500 dark:text-gray-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-all">
+                        2. AI Engine Rules
+                    </a>
+                    <a href="#credits" class="sidebar-link block text-xs font-mono font-medium px-3 py-2 rounded-lg text-slate-500 dark:text-gray-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-all">
+                        3. Site Credit Systems
+                    </a>
+                    <a href="#licensing" class="sidebar-link block text-xs font-mono font-medium px-3 py-2 rounded-lg text-slate-500 dark:text-gray-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-all">
+                        4. Code Ownership & IP
+                    </a>
+                    <a href="#limitations" class="sidebar-link block text-xs font-mono font-medium px-3 py-2 rounded-lg text-slate-500 dark:text-gray-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-all">
+                        5. Abuse & Rate Limits
+                    </a>
+                    <a href="#liability" class="sidebar-link block text-xs font-mono font-medium px-3 py-2 rounded-lg text-slate-500 dark:text-gray-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-all">
+                        6. Warranties & Liability
+                    </a>
+                    
+                    <hr class="border-slate-200 dark:border-gray-800/60 my-4" />
+                    
+                    <!-- COMPLIANCE SIGNATURE BOX (INTERACTIVE SIMULATOR) -->
+                    <div class="bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-gray-800 rounded-lg p-3 text-center">
+                        <span class="text-[10px] font-mono uppercase text-slate-400 dark:text-gray-500 block mb-1">Genesis State</span>
+                        <div class="inline-flex items-center gap-1.5 text-xs text-brand-glow font-mono bg-brand-glow/5 border border-brand-glow/20 px-2 py-0.5 rounded">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand-glow animate-pulse"></span>
+                            <span>COMPLIANT v2.5</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT COLUMN: TERMS CARD LAYOUT -->
+            <div class="lg:col-span-3 space-y-8">
+                
+                <!-- SECTION 1 -->
+                <section id="acceptance" class="bg-white dark:bg-brand-panel border border-slate-200 dark:border-gray-800/80 rounded-2xl p-6 md:p-8 shadow-sm transition-all hover:border-slate-300 dark:hover:border-gray-700/80">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-slate-800 dark:text-white border border-slate-200 dark:border-gray-700">
+                            01
+                        </div>
+                        <div class="flex-grow">
+                            <h2 class="text-xl font-bold text-slate-900 dark:text-white font-mono uppercase tracking-wide mb-3">Acceptance of Agreement</h2>
+                            <p class="text-slate-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                This document dictates the exact legal parameters under which users can harness the XSITES generation model to spawn single-page prototypes, multi-page layout structures, dynamic zip downloads, or customized developer templates.
+                            </p>
+                            <p class="text-slate-600 dark:text-gray-300 text-sm leading-relaxed">
+                                Accessing the service implies complete binding acceptance of these Terms. If you do not agree to these rules, you are prohibited from utilizing the layout tools, exporting produced script bundles, or running prompt-based builds.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 2 -->
+                <section id="ai-generation" class="bg-white dark:bg-brand-panel border border-slate-200 dark:border-gray-800/80 rounded-2xl p-6 md:p-8 shadow-sm transition-all hover:border-slate-300 dark:hover:border-gray-700/80">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-slate-800 dark:text-white border border-slate-200 dark:border-gray-700">
+                            02
+                        </div>
+                        <div class="flex-grow">
+                            <h2 class="text-xl font-bold text-slate-900 dark:text-white font-mono uppercase tracking-wide mb-3">AI Engine Guidelines & Generation</h2>
+                            <p class="text-slate-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                XSITES relies on elite prompt modeling algorithms to construct highly optimized websites (index pages, contact pages, features sections, terms pages). 
+                            </p>
+                            <div class="bg-slate-50 dark:bg-black/30 border border-slate-100 dark:border-gray-800/80 rounded-lg p-4 space-y-2 mb-4">
+                                <h4 class="text-xs font-mono font-bold text-brand-xbox dark:text-brand-glow uppercase">System Parameter Directives:</h4>
+                                <ul class="list-disc list-inside text-xs text-slate-500 dark:text-gray-400 space-y-1.5 leading-relaxed">
+                                    <li>Users hold complete responsibility for the instructions, prompts, styles, or configuration strings supplied to the generation field.</li>
+                                    <li>XSITES provides no initial guarantee that prompt outputs conform to real-world functional scripts without layout review.</li>
+                                    <li>AI-generated layouts may resemble other generated products because they derive from unified component libraries and structural patterns.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 3 -->
+                <section id="credits" class="bg-white dark:bg-brand-panel border border-slate-200 dark:border-gray-800/80 rounded-2xl p-6 md:p-8 shadow-sm transition-all hover:border-slate-300 dark:hover:border-gray-700/80">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-slate-800 dark:text-white border border-slate-200 dark:border-gray-700">
+                            03
+                        </div>
+                        <div class="flex-grow">
+                            <h2 class="text-xl font-bold text-slate-900 dark:text-white font-mono uppercase tracking-wide mb-3">Site Credit Systems</h2>
+                            <p class="text-slate-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                Every multi-page construction block consumes a predetermined set of system credits displayed clearly within the navigation header dashboard.
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <div class="p-3 bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-gray-800 rounded-xl">
+                                    <span class="text-xs text-slate-400 dark:text-gray-500 block font-mono">Single Page Prompt</span>
+                                    <span class="text-lg font-bold font-mono text-slate-800 dark:text-white">10 Credits</span>
+                                </div>
+                                <div class="p-3 bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-gray-800 rounded-xl">
+                                    <span class="text-xs text-slate-400 dark:text-gray-500 block font-mono">Multi-Page Bundled ZIP Export</span>
+                                    <span class="text-lg font-bold font-mono text-emerald-500 dark:text-brand-glow">40 Credits</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-gray-400 italic">
+                                Note: Site credits are non-refundable except as defined in our direct purchase specifications. Standard free credits may vanish following a cycle reset.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 4 -->
+                <section id="licensing" class="bg-white dark:bg-brand-panel border border-slate-200 dark:border-gray-800/80 rounded-2xl p-6 md:p-8 shadow-sm transition-all hover:border-slate-300 dark:hover:border-gray-700/80">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-slate-800 dark:text-white border border-slate-200 dark:border-gray-700">
+                            04
+                        </div>
+                        <div class="flex-grow">
+                            <h2 class="text-xl font-bold text-slate-900 dark:text-white font-mono uppercase tracking-wide mb-3">Code Ownership & IP Rights</h2>
+                            <p class="text-slate-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                Once an AI output website is successfully compiled, zipped, and exported to your localized development workspace:
+                            </p>
+                            <ul class="list-decimal list-inside text-sm text-slate-600 dark:text-gray-300 space-y-2 mb-4 leading-relaxed">
+                                <li><strong>The Generated Assets:</strong> You own the generated HTML, tailwind configurations, and template-level JavaScript files you build.</li>
+                                <li><strong>The Framework Core:</strong> Proprietary modules, model weights, Genesis v2.5 backends, and engine architecture remain intellectual property of Xstream Flex.</li>
+                                <li><strong>Reverse Engineering:</strong> Any attempt to replicate, siphon, or commercially re-sell the core AI model endpoint directly is strictly prohibited.</li>
+                            </ul>
+                            
+                            <!-- INTERACTIVE CONFIGURATION VIEW -->
+                            <div class="p-4 bg-slate-950 rounded-xl border border-emerald-950">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-[10px] font-mono text-emerald-400 uppercase tracking-widest">Interactive Client Config Check</span>
+                                    <span class="text-[9px] font-mono text-slate-500 bg-slate-900 px-2 py-0.5 rounded">terms_config.json</span>
+                                </div>
+                                <textarea readonly class="w-full h-24 text-xs font-mono dark-textarea p-3 rounded-lg resize-none" id="agreementCode">
+{
+  "client_id": "XSITE_GENESIS_USER",
+  "engine_version": "2.5-stable",
+  "developer_license": "ACTIVE_COMMERCIAL_USE",
+  "auto_compliance": true
+}</textarea>
+                                <button onclick="simulateConsent()" class="mt-3 w-full bg-emerald-500/10 hover:bg-emerald-500/20 text-brand-glow border border-emerald-500/30 text-xs font-mono uppercase py-2 px-4 rounded-lg transition-all flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    Sign Dynamic Legal Agreement Config
+                                </button>
+                                <p id="consentFeedback" class="text-[10px] text-slate-400 text-center font-mono mt-2 hidden"></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 5 -->
+                <section id="limitations" class="bg-white dark:bg-brand-panel border border-slate-200 dark:border-gray-800/80 rounded-2xl p-6 md:p-8 shadow-sm transition-all hover:border-slate-300 dark:hover:border-gray-700/80">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-slate-800 dark:text-white border border-slate-200 dark:border-gray-700">
+                            05
+                        </div>
+                        <div class="flex-grow">
+                            <h2 class="text-xl font-bold text-slate-900 dark:text-white font-mono uppercase tracking-wide mb-3">Abuse, Scraping & Rate Limits</h2>
+                            <p class="text-slate-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                To protect our hardware nodes and guarantee consistent subpage production speed, users may not:
+                            </p>
+                            <ul class="list-disc list-inside text-sm text-slate-600 dark:text-gray-300 space-y-2 mb-4 leading-relaxed">
+                                <li>Initiate automated bots to spam multi-page prompt requests.</li>
+                                <li>Host harmful code, illegal material, phishing templates, or spam layouts via the generation engine.</li>
+                                <li>Overload client-side JSZip compiling engines within our host environment.</li>
+                            </ul>
+                            <div class="p-3 bg-red-500/5 dark:bg-red-500/10 border border-red-500/20 text-xs text-red-600 dark:text-red-400 rounded-lg">
+                                <strong>Warning:</strong> Accounts found engaging in systematic siphoning of credits or scraping outputs will suffer direct engine bans and potential deletion of template projects.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 6 -->
+                <section id="liability" class="bg-white dark:bg-brand-panel border border-slate-200 dark:border-gray-800/80 rounded-2xl p-6 md:p-8 shadow-sm transition-all hover:border-slate-300 dark:hover:border-gray-700/80">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-mono font-bold text-slate-800 dark:text-white border border-slate-200 dark:border-gray-700">
+                            06
+                        </div>
+                        <div class="flex-grow">
+                            <h2 class="text-xl font-bold text-slate-900 dark:text-white font-mono uppercase tracking-wide mb-3">Disclaimer of Warranties & Liability</h2>
+                            <p class="text-slate-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                                THE SERVICE IS PROVIDED "AS IS." XSTREAM FLEX MAKES NO WARRANTIES, IMPLIED OR EXPRESS, REGARDING THE FUNCTIONALITY OF EXPORTED HTML DOCUMENTS, MOBILE OPTIMIZATION, ACCESSIBILITY COMPLIANCE (ADA), OR THE SECURITY OF PLUGINS ATTACHED BY THE AI.
+                            </p>
+                            <p class="text-slate-600 dark:text-gray-300 text-sm leading-relaxed">
+                                Under no legal pretense shall Xstream Flex be liable for any direct, indirect, consequential, or exemplary damages, including data loss or lost profits, resulting from hosting models generated via XSITES Genesis Engine.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- INTERACTIVE ACCEPTANCE ACCORDION CHECK -->
+                <div class="blink-glow-border bg-gradient-to-br from-slate-100 to-white dark:from-slate-950 dark:to-slate-900 border p-6 rounded-2xl">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div>
+                            <h4 class="text-base font-bold text-slate-950 dark:text-white font-mono uppercase">Developer Validation Checklist</h4>
+                            <p class="text-xs text-slate-500 dark:text-gray-400">Confirm compliance to enable priority layout rendering algorithms.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="acceptCheck" class="sr-only peer" onchange="toggleInteractiveAcceptance()">
+                                <div class="w-11 h-6 bg-slate-300 dark:bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-glow"></div>
+                            </label>
+                            <span class="text-xs font-mono text-slate-600 dark:text-slate-300" id="checkboxStatus">DISAGREED</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- STANDARD FOOTER -->
+    <footer class="bg-white dark:bg-brand-panel border-t border-slate-200 dark:border-gray-800/80 text-xs text-slate-500 dark:text-gray-400 py-12 mt-16 transition-colors duration-200">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                    <img src="https://drive.google.com/thumbnail?id=1Kx_7yk4oMoHRWAn9WcRYD39qjLMkvMx7&sz=w1000" alt="logo" class="h-6 w-auto object-contain inline-block" />
+                    <span class="font-bold tracking-wider text-slate-800 dark:text-white font-mono">XSITES</span>
+                </div>
+                <p class="text-[11px] leading-relaxed">
+                    Elite AI-driven framework building beautiful, interconnected, fully functional responsive templates in seconds.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-mono text-slate-800 dark:text-white mb-3 uppercase tracking-wider text-[11px]">Dynamic Engine</h4>
+                <ul class="space-y-2 text-[11px]">
+                    <li><a href="index.html" class="hover:text-brand-glow transition-colors">Layout Constructor</a></li>
+                    <li><a href="index.html#templates" class="hover:text-brand-glow transition-colors">Component Library</a></li>
+                    <li><a href="index.html#features" class="hover:text-brand-glow transition-colors">Genesis API Weights</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-mono text-slate-800 dark:text-white mb-3 uppercase tracking-wider text-[11px]">Resources</h4>
+                <ul class="space-y-2 text-[11px]">
+                    <li><a href="terms.html" class="hover:text-brand-glow transition-colors text-brand-glow">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-brand-glow transition-colors">Developer Guidelines</a></li>
+                    <li><a href="#" class="hover:text-brand-glow transition-colors">Privacy Infrastructure</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-mono text-slate-800 dark:text-white mb-3 uppercase tracking-wider text-[11px]">Technical Sandbox</h4>
+                <div class="p-3 bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-gray-800 rounded-lg">
+                    <span class="text-[10px] block font-mono text-slate-400">Node Cluster Status</span>
+                    <span class="text-brand-glow font-mono font-bold text-[10px] uppercase">Online // 100% Operational</span>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 pt-6 border-t border-slate-200 dark:border-gray-800/50 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] font-mono">
+            <span>© <span id="currentYear">2026</span> XSTREAM FLEX (XSITES). ALL INTELLECTUAL TEMPLATE EXPORTS RESERVED.</span>
+            <span class="text-slate-400 dark:text-gray-500">POWERED BY GENESIS ENGINE V2.5</span>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // Setup current year dynamically
+        document.getElementById('currentYear').innerText = new Date().getFullYear();
+
+        // Theme Toggle Functionality
+        const themeToggleBtn = document.getElementById('uiThemeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        // Apply theme preference from localStorage on load
+        if (localStorage.getItem('theme') === 'light' || (!localStorage.getItem('theme') && !window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.remove('dark');
+            sunIcon.classList.remove('hidden');
+            moonIcon.classList.add('hidden');
+        } else {
+            document.documentElement.classList.add('dark');
+            sunIcon.classList.add('hidden');
+            moonIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        });
+
+        // Initialize Credits Counter simulation (loads or sets 150)
+        let credits = localStorage.getItem('siteCredits');
+        if (credits === null) {
+            credits = 150;
+            localStorage.setItem('siteCredits', credits);
+        }
+        document.getElementById('creditDisplay').innerText = credits;
+
+        // Interactive Acceptance Toggle
+        function toggleInteractiveAcceptance() {
+            const checkbox = document.getElementById('acceptCheck');
+            const statusLabel = document.getElementById('checkboxStatus');
+            if (checkbox.checked) {
+                statusLabel.innerText = "FULLY AGREED & ACTIVE";
+                statusLabel.classList.add('text-brand-glow', 'font-bold');
+                statusLabel.classList.remove('text-slate-600', 'dark:text-slate-300');
+            } else {
+                statusLabel.innerText = "DISAGREED";
+                statusLabel.classList.remove('text-brand-glow', 'font-bold');
+                statusLabel.classList.add('text-slate-600', 'dark:text-slate-300');
+            }
+        }
+
+        // Simulate Signature Interaction
+        function simulateConsent() {
+            const feedback = document.getElementById('consentFeedback');
+            const timestamp = new Date().toISOString();
+            const configArea = document.getElementById('agreementCode');
+            
+            // Edit code value dynamically
+            const configObj = {
+                "client_id": "XSITE_GENESIS_USER",
+                "engine_version": "2.5-stable",
+                "developer_license": "ACTIVE_COMMERCIAL_USE",
+                "auto_compliance": true,
+                "signed_epoch": Date.now(),
+                "status": "APPROVED_BY_USER"
+            };
+            configArea.value = JSON.stringify(configObj, null, 2);
+            
+            // Show custom notice
+            feedback.innerText = `Legal signature hash successfully generated at: ${timestamp}`;
+            feedback.classList.remove('hidden');
+            feedback.classList.add('text-brand-glow');
+            
+            // Temporarily increment credits in simulation to reward compliance!
+            let currentCred = parseInt(localStorage.getItem('siteCredits') || 150);
+            currentCred += 10;
+            localStorage.setItem('siteCredits', currentCred);
+            document.getElementById('creditDisplay').innerText = currentCred;
+        }
+
+        // Sidebar Navigation Active State Toggle Scroll Listeners
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".sidebar-link");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop - 120) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.remove(
+                    "bg-slate-100", "dark:bg-slate-900/50", "border-l-2", "border-brand-glow", "text-brand-glow"
+                );
+                link.classList.add("text-slate-500", "dark:text-gray-400");
+                if (link.getAttribute("href") === `#${current}`) {
+                    link.classList.remove("text-slate-500", "dark:text-gray-400");
+                    link.classList.add("bg-slate-100", "dark:bg-slate-900/50", "border-l-2", "border-brand-glow", "text-brand-glow");
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
